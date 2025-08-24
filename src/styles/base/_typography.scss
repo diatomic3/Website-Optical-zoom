@@ -1,0 +1,64 @@
+// Typography styles
+body {
+  font-family: $font-primary;
+  color: $primary-text;
+  background-color: $primary-bg;
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  cursor: crosshair;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: $spacing-md;
+  line-height: 1.2;
+}
+
+h1 {
+  font-family: $font-secondary;
+  font-size: 3rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-shadow: $text-shadow-red;
+  
+  @media (max-width: $tablet) {
+    font-size: 2rem;
+  }
+  
+  @media (max-width: $mobile) {
+    font-size: 1.5rem;
+  }
+}
+
+h2 {
+  font-family: $font-mono;
+  font-size: 1.75rem;
+  color: $accent-text;
+  text-align: center;
+  border-bottom: $border-width-thick dashed $primary-text;
+  padding-bottom: $spacing-sm;
+  margin-top: $spacing-xxl;
+  
+  @media (max-width: $tablet) {
+    font-size: 1.5rem;
+  }
+}
+
+h3 {
+  font-size: 1.375rem;
+  color: $highlight-text;
+  text-decoration: underline;
+  margin-bottom: $spacing-sm;
+  
+  @media (max-width: $mobile) {
+    font-size: 1.25rem;
+  }
+}
+
+p {
+  margin-bottom: $spacing-md;
+  text-align: justify;
+  line-height: 1.5;
+  
+  &.text-indent {
+    text-indent: 30px;
+  }
+}

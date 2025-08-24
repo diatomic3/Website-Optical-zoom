@@ -1,0 +1,119 @@
+// Main SCSS file - импорты в правильном порядке
+
+// Base styles
+@import 'base/variables';
+@import 'base/reset';
+@import 'base/typography';
+
+// Utils
+@import 'utils/mixins';
+@import 'utils/image-fallbacks';
+
+// Layout
+@import 'layout/container';
+@import 'layout/footer';
+
+// Pages
+@import 'pages/review-page';
+
+// Components
+@import 'components/header';
+@import 'components/reviews';
+@import 'components/review-cards';
+@import 'components/article';
+@import 'components/filters';
+@import 'components/forms';
+@import 'components/news';
+@import 'components/guestbook';
+@import 'components/emoji-fallback';
+
+// Global styles
+body {
+  margin: 0;
+  padding: $spacing-lg;
+  
+  @include mobile {
+    padding: $spacing-sm;
+  }
+}
+
+// Welcome message
+.welcome-message {
+  text-align: justify;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  border: 2px solid $border-accent;
+  padding: $spacing-sm;
+  margin-bottom: $spacing-xl;
+  
+  p {
+    text-indent: 30px;
+  }
+}
+
+// Birthday celebration styles
+.birthday-special {
+  background: linear-gradient(45deg, #ff6b6b, #ff8e53, #ff6b6b);
+  background-size: 400% 400%;
+  animation: birthdayGradient 3s ease infinite;
+  border: 3px solid #ff4757;
+  border-radius: 10px;
+  padding: $spacing-lg;
+  margin: $spacing-lg 0;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: birthdayShine 2s infinite;
+  }
+}
+
+.birthday-text {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  animation: birthdayPulse 1.5s ease-in-out infinite;
+}
+
+.celebration-text {
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.sparkle {
+  animation: birthdaySparkle 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes birthdayGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes birthdayShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes birthdayPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes birthdaySparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  25% { transform: scale(1.2) rotate(90deg); opacity: 0.8; }
+  50% { transform: scale(0.8) rotate(180deg); opacity: 0.6; }
+  75% { transform: scale(1.2) rotate(270deg); opacity: 0.8; }
+}

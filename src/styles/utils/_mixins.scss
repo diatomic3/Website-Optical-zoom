@@ -1,0 +1,86 @@
+// Mixins для переиспользования кода
+
+// Анимация мигания
+@mixin blink-animation($duration: 1.5s) {
+  animation: blink $duration linear infinite;
+}
+
+@keyframes blink {
+  0% { color: $primary-text; }
+  49% { color: $primary-text; }
+  50% { color: $highlight-text; }
+  99% { color: $highlight-text; }
+  100% { color: $primary-text; }
+}
+
+// Кринж рамка
+@mixin cringe-border($color: $border-secondary, $width: $border-width-double) {
+  border: $width double $color;
+}
+
+// Неоновое свечение
+@mixin glow-effect($color: #ffffff) {
+  box-shadow: 0 0 20px $color;
+}
+
+// Кнопка в стиле 90-х
+@mixin retro-button {
+  font-family: $font-secondary;
+  padding: $spacing-sm $spacing-lg;
+  background-color: $highlight-text;
+  color: $primary-text;
+  border: 2px outset #ffffff;
+  cursor: pointer;
+  
+  &:hover {
+    background-color: lighten($highlight-text, 10%);
+  }
+  
+  &:active {
+    border-style: inset;
+  }
+}
+
+// Адаптивные медиа-запросы
+@mixin mobile {
+  @media (max-width: #{$mobile - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $mobile) and (max-width: #{$tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+// Flex центрирование
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Grid layout для рецензий
+@mixin reviews-grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+  
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include desktop {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}

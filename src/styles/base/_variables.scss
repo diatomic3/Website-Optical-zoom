@@ -1,0 +1,43 @@
+// Colors - кринж палитра 90-х
+$primary-bg: #000080;
+$secondary-bg: #000033;
+$accent-bg: #1a1a4a;
+
+$primary-text: #ffff00;
+$secondary-text: #cccccc;
+$accent-text: #00ff00;
+$highlight-text: #ff00ff;
+$warning-text: #ff0000;
+
+// Border colors
+$border-primary: #ffff00;
+$border-secondary: #ff00ff;
+$border-accent: #00ff00;
+
+// Typography
+$font-primary: 'Times New Roman', serif;
+$font-secondary: 'Comic Sans MS', cursive, sans-serif;
+$font-mono: 'Courier New', monospace;
+
+// Breakpoints
+$mobile: 480px;
+$tablet: 768px;
+$desktop: 1024px;
+$large-desktop: 1200px;
+
+// Spacing
+$spacing-xs: 5px;
+$spacing-sm: 10px;
+$spacing-md: 15px;
+$spacing-lg: 20px;
+$spacing-xl: 30px;
+$spacing-xxl: 40px;
+
+// Borders
+$border-width: 1px;
+$border-width-thick: 3px;
+$border-width-double: 5px;
+
+// Shadows
+$shadow-glow: 0 0 20px #ffffff;
+$text-shadow-red: 3px 3px 5px #ff0000;

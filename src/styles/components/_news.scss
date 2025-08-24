@@ -1,0 +1,24 @@
+// News section components
+.news-section {
+  border: 2px dotted $border-accent;
+  padding: $spacing-sm;
+  margin-top: $spacing-xxl;
+  
+  .news-item {
+    margin-bottom: $spacing-md;
+    
+    .date {
+      font-weight: bold;
+      color: $highlight-text;
+    }
+  }
+  
+  .construction-notice {
+    text-align: center;
+    margin-top: $spacing-lg;
+    
+    img {
+      max-width: 200px;
+    }
+  }
+}

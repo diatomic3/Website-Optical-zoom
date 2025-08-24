@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Рецензия - КИНОКЛУБ "ОПТИЧЕСКИЙ ЗУМ"</title>
+    <!-- Подключаем скомпилированные стили -->
+    <link rel="stylesheet" href="src/styles/main.css">
+    <!-- Подключаем библиотеку для генерации звука -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Site Header -->
+        <header class="site-header">
+            <h1 class="blinking-header">
+                КИНОКЛУБ "ОПТИЧЕСКИЙ ЗУМ"
+            </h1>
+        </header>
+        
+        <!-- Навигация назад -->
+        <nav class="review-navigation">
+            <button onclick="goBack()" class="back-button">
+                ← Вернуться к каталогу рецензий
+            </button>
+        </nav>
+
+        <!-- Контейнер для рецензии -->
+        <main class="review-page-content">
+            <div id="review-content">
+                <!-- Рецензия будет загружена здесь -->
+                <div class="loading-review">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <div class="loading-text">Загрузка рецензии...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Навигация по рецензиям -->
+        <nav class="review-nav-controls">
+            <button id="prev-review" class="nav-review-btn" style="display: none;">
+                ← Предыдущая рецензия
+            </button>
+            <button id="next-review" class="nav-review-btn" style="display: none;">
+                Следующая рецензия →
+            </button>
+        </nav>
+
+        <!-- Футер -->
+        <footer>
+            <p>(c) 2003-2024, Клуб любителей кинематографа "ОПТИЧЕСКИЙ ЗУМ". Все права защищены регламентом.</p>
+        </footer>
+
+    </div>
+    
+    <!-- Подключаем JavaScript -->
+    <script src="src/scripts/image-fallbacks.js"></script>
+    <script src="src/scripts/review-page.js"></script>
+
+</body>
+</html>

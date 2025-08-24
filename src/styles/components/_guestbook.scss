@@ -1,0 +1,28 @@
+// Guestbook components
+.guestbook {
+  margin-top: $spacing-xl;
+  
+  .guestbook-entry {
+    border: $border-width dashed $secondary-text;
+    padding: $spacing-sm;
+    margin-bottom: $spacing-md;
+    
+    .author {
+      font-weight: bold;
+      color: $accent-text;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .admin-reply {
+      border-left: $border-width-thick solid $warning-text;
+      padding-left: $spacing-sm;
+      margin-left: $spacing-lg;
+      margin-top: $spacing-sm;
+      color: lighten($warning-text, 30%);
+      
+      @include mobile {
+        margin-left: $spacing-sm;
+      }
+    }
+  }
+}

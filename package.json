@@ -1,0 +1,22 @@
+{
+  "name": "optical-zoom-cinema-club",
+  "version": "1.0.0",
+  "description": "Movie review website for Optical Zoom Cinema Club",
+  "main": "index.html",
+  "scripts": {
+    "build-css": "sass src/styles/main.scss:src/styles/main.css --watch",
+    "dev": "sass src/styles/main.scss:src/styles/main.css --watch",
+    "build": "sass src/styles/main.scss:src/styles/main.css --style compressed"
+  },
+  "keywords": [
+    "movie",
+    "reviews",
+    "cinema",
+    "website"
+  ],
+  "author": "Optical Zoom Cinema Club",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.90.0"
+  }
+}

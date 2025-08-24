@@ -1,0 +1,225 @@
+// Review cards for main page
+.review-cards-grid {
+  @include reviews-grid();
+  margin-top: $spacing-lg;
+}
+
+.review-card {
+  background-color: $accent-bg;
+  border: $border-width solid $border-primary;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 255, 0, 0.3);
+    border-color: $highlight-text;
+  }
+  
+  .card-header {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    
+    .movie-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover .movie-poster {
+      transform: scale(1.05);
+    }
+    
+    .rating-overlay {
+      position: absolute;
+      top: $spacing-sm;
+      right: $spacing-sm;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 20px;
+      padding: $spacing-xs $spacing-sm;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      
+      .stars {
+        display: flex;
+        gap: 1px;
+        
+        .star {
+          font-size: 0.9rem;
+          color: #666;
+          
+          &.filled {
+            color: #ffd700;
+          }
+        }
+      }
+      
+      .rating-number {
+        color: $primary-text;
+        font-weight: bold;
+        font-size: 0.9rem;
+      }
+    }
+    
+    .year-badge {
+      position: absolute;
+      bottom: $spacing-sm;
+      left: $spacing-sm;
+      background: rgba(255, 0, 255, 0.9);
+      color: #fff;
+      padding: $spacing-xs $spacing-sm;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+  }
+  
+  .card-body {
+    padding: $spacing-md;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    
+    .movie-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: $highlight-text;
+      margin-bottom: $spacing-xs;
+      text-decoration: none;
+      line-height: 1.3;
+      
+      @include mobile {
+        font-size: 1rem;
+      }
+    }
+    
+    .movie-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-sm;
+      font-size: 0.85rem;
+      color: $secondary-text;
+      
+      .meta-item {
+        background: rgba(0, 0, 51, 0.5);
+        padding: 2px $spacing-xs;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 0, 0.3);
+      }
+    }
+    
+    .preview-text {
+      flex-grow: 1;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: $primary-text;
+      margin-bottom: $spacing-sm;
+      
+      // Ограничиваем текст 3 строками
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: $spacing-sm;
+      border-top: 1px solid rgba(255, 255, 0, 0.3);
+      
+      .author {
+        font-size: 0.8rem;
+        color: $accent-text;
+        font-weight: bold;
+      }
+      
+      .read-more {
+        background: linear-gradient(135deg, $highlight-text, lighten($highlight-text, 10%));
+        color: #000;
+        padding: $spacing-xs $spacing-sm;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+        
+        &:hover {
+          transform: scale(1.05);
+          box-shadow: 0 4px 12px rgba(255, 0, 255, 0.4);
+        }
+      }
+    }
+  }
+}
+
+// Состояние загрузки
+.cards-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  
+  .loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 0, 0.3);
+      border-top: 4px solid $primary-text;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+      color: $secondary-text;
+      font-style: italic;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Пустое состояние
+.no-reviews-found {
+  text-align: center;
+  padding: $spacing-xxl;
+  color: $secondary-text;
+  
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+  
+  .empty-title {
+    font-size: 1.2rem;
+    margin-bottom: $spacing-sm;
+    color: $primary-text;
+  }
+  
+  .empty-description {
+    font-style: italic;
+  }
+}

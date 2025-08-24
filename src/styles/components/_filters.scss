@@ -1,0 +1,131 @@
+// Filter and search components
+.filters-section {
+  margin-bottom: $spacing-xl;
+  
+  .controls {
+    background-color: rgba(26, 26, 74, 0.6);
+    border: 2px solid $border-accent;
+    border-radius: 8px;
+    padding: $spacing-lg;
+    margin-top: $spacing-lg;
+    
+    .search-box {
+      margin-bottom: $spacing-md;
+      
+      input[type="text"] {
+        width: 100%;
+        padding: $spacing-sm $spacing-md;
+        font-size: 1rem;
+        background-color: rgba(0, 0, 0, 0.8);
+        color: $primary-text;
+        border: 2px solid $border-primary;
+        border-radius: 4px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        
+        &:focus {
+          outline: none;
+          border-color: $highlight-text;
+          box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+        }
+        
+        &::placeholder {
+          color: $secondary-text;
+          font-style: italic;
+        }
+      }
+    }
+    
+    .filter-controls {
+      display: flex;
+      gap: $spacing-md;
+      flex-wrap: wrap;
+      
+      @include mobile {
+        flex-direction: column;
+      }
+      
+      select {
+        flex: 1;
+        min-width: 150px;
+        padding: $spacing-sm;
+        background-color: rgba(0, 0, 0, 0.9);
+        color: $primary-text;
+        border: 2px solid $border-primary;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+        
+        &:focus {
+          outline: none;
+          border-color: $accent-text;
+        }
+        
+        option {
+          background-color: $secondary-bg;
+          color: $primary-text;
+          padding: $spacing-xs;
+        }
+      }
+    }
+  }
+}
+
+.reviews-section {
+  .loading {
+    text-align: center;
+    font-size: 1.2rem;
+    color: $secondary-text;
+    padding: $spacing-xl;
+    font-style: italic;
+  }
+  
+  .no-reviews {
+    text-align: center;
+    font-size: 1.1rem;
+    color: $secondary-text;
+    padding: $spacing-xl;
+    background-color: $accent-bg;
+    border: 2px dashed $border-primary;
+    border-radius: 8px;
+    margin: $spacing-lg 0;
+  }
+}
+
+// Statistics section
+.stats-section {
+  background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(255, 0, 255, 0.1));
+  border: 2px solid $accent-text;
+  border-radius: 8px;
+  padding: $spacing-lg;
+  margin: $spacing-xl 0;
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-lg;
+    margin-top: $spacing-md;
+    
+    .stat-item {
+      text-align: center;
+      padding: $spacing-md;
+      background-color: rgba(0, 0, 51, 0.5);
+      border-radius: 4px;
+      border: 1px solid $border-primary;
+      
+      .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: $highlight-text;
+        display: block;
+        margin-bottom: $spacing-xs;
+      }
+      
+      .stat-label {
+        color: $secondary-text;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+    }
+  }
+}

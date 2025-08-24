@@ -1,0 +1,22 @@
+// Layout container
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: $secondary-bg;
+  padding: $spacing-md;
+  @include cringe-border();
+  @include glow-effect();
+  
+  @include mobile {
+    margin: $spacing-sm;
+    padding: $spacing-sm;
+  }
+  
+  @include tablet {
+    max-width: 95%;
+  }
+  
+  @include desktop {
+    max-width: 900px;
+  }
+}

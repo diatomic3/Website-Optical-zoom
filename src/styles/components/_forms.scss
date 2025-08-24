@@ -1,0 +1,55 @@
+// Form components
+.form-group {
+  margin-bottom: $spacing-md;
+  
+  label {
+    display: block;
+    margin-bottom: $spacing-xs;
+    font-weight: bold;
+    color: $primary-text;
+  }
+}
+
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  background-color: #000;
+  color: $primary-text;
+  border: $border-width solid $border-primary;
+  padding: $spacing-sm;
+  
+  &:focus {
+    outline: none;
+    border-color: $highlight-text;
+    @include glow-effect($highlight-text);
+  }
+}
+
+textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+button {
+  @include retro-button();
+  
+  &.btn-primary {
+    background-color: $highlight-text;
+    color: $primary-text;
+  }
+  
+  &.btn-secondary {
+    background-color: $accent-text;
+    color: #000;
+  }
+}
+
+.guestbook-form {
+  margin-top: $spacing-xl;
+  
+  h3 {
+    margin-bottom: $spacing-md;
+  }
+}

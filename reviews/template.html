@@ -1,0 +1,136 @@
+<!-- 
+Шаблон для создания новых рецензий
+Скопируйте этот файл и переименуйте, например: terminator-2-review.html
+Заполните все необходимые поля между комментариями
+-->
+
+<article class="review-article" data-movie="movie-slug" data-year="YYYY" data-genre="жанр" data-rating="X">
+    <header class="article-header">
+        <!-- ПОСТЕР ФИЛЬМА: замените src на ссылку на постер -->
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDIwIDAgTCAwIDAgMCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMyIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIgLz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJyZ2JhKDI2LCAyNiwgNzQsIDAuOCkiIC8+PHRleHQgeD0iNTAlIiB5PSI0MCUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjY2NjY2MiIGZvbnQtc2l6ZT0iMjQiPvCfjqw8L3RleHQ+PHRleHQgeD0iNTAlIiB5PSI2MCUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjY2NjY2MiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+0JjQt9C+0LHRgNCw0LbQtdC90LjQdSDQvdC10LTQvtGB0YLRg9C/0L3QvjwvdGV4dD48L3N2Zz4=" 
+             alt="Постер фильма [НАЗВАНИЕ ФИЛЬМА]" 
+             class="movie-poster"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        
+        <!-- Fallback для постера -->
+        <div class="image-placeholder movie-poster-placeholder" style="display: none; width: 100%; height: 100%; min-height: 200px;">
+            <div class="placeholder-icon">🎬</div>
+            <div class="placeholder-text">Изображение<br>недоступно</div>
+        </div>
+        
+        <div class="movie-info">
+            <!-- ЗАГОЛОВОК: название фильма -->
+            <h2>[НАЗВАНИЕ ФИЛЬМА] ([ГОД])</h2>
+            
+            <div class="movie-meta">
+                <div class="meta-item">
+                    <span class="label">Режиссер:</span>
+                    <span>[ИМЯ РЕЖИССЕРА]</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">Жанр:</span>
+                    <span>[ЖАНР]</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">Год:</span>
+                    <span>[ГОД ВЫПУСКА]</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">Продолжительность:</span>
+                    <span>[XXX] мин</span>
+                </div>
+            </div>
+            
+            <!-- РЕЙТИНГ: замените data-rating на оценку от 1 до 5 -->
+            <div class="rating" data-rating="X">
+                <div class="stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <span class="rating-text">X/5</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="article-body">
+        <!-- ВСТУПЛЕНИЕ -->
+        <section class="section intro">
+            <h3>Вступление</h3>
+            <p>
+                [Здесь напишите краткое введение к рецензии. 
+                Можете описать ваши ожидания от фильма, контекст просмотра, 
+                или общее первое впечатление.]
+            </p>
+        </section>
+        
+        <!-- ОСНОВНАЯ ЧАСТЬ -->
+        <section class="section main-content">
+            <h3>Основная часть</h3>
+            
+            <!-- Сюжет -->
+            <h4>Сюжет и сценарий</h4>
+            <p>
+                [Опишите сюжет фильма без спойлеров. 
+                Ваше мнение о качестве сценария, логичности развития событий.]
+            </p>
+            
+            <!-- Актерская игра -->
+            <h4>Актерская игра</h4>
+            <p>
+                [Оцените игру актеров. Кто особенно понравился? 
+                Кто разочаровал? Насколько убедительны были персонажи?]
+            </p>
+            
+            <!-- Техническая сторона -->
+            <h4>Техническая сторона</h4>
+            <p>
+                [Оцените качество съемки, монтаж, спецэффекты, 
+                звуковое оформление, музыку.]
+            </p>
+            
+            <!-- ФОТОГРАФИИ (опционально) -->
+            <div class="image-gallery">
+                <!-- Пример добавления изображений -->
+                <div class="gallery-image">
+                    <img src="../src/assets/images/reviews/[movie-slug]/image1.jpg" 
+                         alt="Кадр из фильма">
+                    <div class="caption">Описание кадра или сцены</div>
+                </div>
+                <div class="gallery-image">
+                    <img src="../src/assets/images/reviews/[movie-slug]/image2.jpg" 
+                         alt="Кадр из фильма">
+                    <div class="caption">Еще одно описание</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ЗАКЛЮЧЕНИЕ -->
+        <section class="section conclusion">
+            <h3>Заключение</h3>
+            <p>
+                [Подведите итоги. Стоит ли смотреть фильм? 
+                Кому он может понравиться? Ваше финальное мнение.]
+            </p>
+        </section>
+        
+        <!-- ВЕРДИКТ -->
+        <div class="verdict">
+            <h4>Итоговый вердикт</h4>
+            <div class="verdict-text">
+                [Краткий итоговый вердикт одним предложением]
+            </div>
+            <div class="score">X/5</div>
+        </div>
+    </div>
+    
+    <!-- ФУТЕР СТАТЬИ -->
+    <footer class="article-footer">
+        <div class="publication-info">
+            <span class="author">Автор: [ВАШ ПСЕВДОНИМ]</span>
+            <span class="date">Дата публикации: [ДД.ММ.ГГГГ]</span>
+        </div>
+    </footer>
+</article>

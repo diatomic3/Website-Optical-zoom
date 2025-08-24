@@ -1,0 +1,132 @@
+// Modal window for full reviews
+.review-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+  }
+  
+  .modal-content {
+    position: relative;
+    background: $secondary-bg;
+    border: 3px solid $border-primary;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    animation: modalSlideIn 0.3s ease-out;
+    
+    @include mobile {
+      width: 95%;
+      max-height: 95vh;
+    }
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    background: $warning-text;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: lighten($warning-text, 10%);
+      transform: scale(1.1);
+    }
+  }
+  
+  .modal-body {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: $spacing-lg;
+    
+    // Стили для полной статьи в модальном окне
+    .review-article {
+      margin: 0;
+      border: none;
+      
+      .article-header {
+        .movie-poster {
+          @include mobile {
+            width: 100%;
+            height: auto;
+            float: none;
+            margin-right: 0;
+            margin-bottom: $spacing-md;
+          }
+        }
+      }
+      
+      .article-body {
+        .image-gallery {
+          .gallery-image {
+            img {
+              height: auto;
+              max-height: 300px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Улучшенный скроллбар для модального окна
+.modal-body {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 0, 0.1);
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $primary-text;
+    border-radius: 4px;
+    
+    &:hover {
+      background: $highlight-text;
+    }
+  }
+}

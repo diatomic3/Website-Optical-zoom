@@ -1,0 +1,48 @@
+// Review components
+.reviews {
+  @include reviews-grid();
+}
+
+.review {
+  background-color: $accent-bg;
+  border: $border-width solid $border-primary;
+  padding: $spacing-md;
+  margin-bottom: $spacing-lg;
+  
+  h3 {
+    margin-top: 0;
+  }
+  
+  .verdict {
+    font-weight: bold;
+    color: $accent-text;
+    margin-top: $spacing-md;
+    padding: $spacing-sm;
+    border-left: $border-width-thick solid $accent-text;
+  }
+  
+  .review-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+    font-size: 0.9rem;
+    color: $secondary-text;
+    
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xs;
+    }
+  }
+  
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    
+    .stars {
+      color: $primary-text;
+    }
+  }
+}

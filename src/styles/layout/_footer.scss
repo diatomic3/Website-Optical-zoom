@@ -1,0 +1,18 @@
+// Footer layout
+footer {
+  text-align: center;
+  margin-top: $spacing-xxl;
+  font-size: 0.875rem;
+  color: $secondary-text;
+  padding-top: $spacing-lg;
+  border-top: $border-width solid $secondary-text;
+  
+  img {
+    margin: 0 $spacing-xs;
+    vertical-align: middle;
+  }
+  
+  p {
+    margin-bottom: $spacing-sm;
+  }
+}

@@ -1,0 +1,76 @@
+// Emoji fallbacks for missing icons
+.emoji-fallback {
+  font-family: 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
+  font-variant-emoji: unicode;
+}
+
+// Кастомные эмодзи если системные не поддерживаются
+.cinema-icon::before {
+  content: '🎬';
+  @extend .emoji-fallback;
+}
+
+.image-icon::before {
+  content: '🖼️';
+  @extend .emoji-fallback;
+}
+
+.photo-icon::before {
+  content: '📷';
+  @extend .emoji-fallback;
+}
+
+.film-icon::before {
+  content: '🎞️';
+  @extend .emoji-fallback;
+}
+
+.star-icon::before {
+  content: '⭐';
+  @extend .emoji-fallback;
+}
+
+// Fallback если эмодзи не отображаются
+@supports not (font-variant-emoji: unicode) {
+  .cinema-icon::before {
+    content: '[FILM]';
+    font-family: $font-mono;
+    background: $accent-text;
+    color: #000;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 0.8em;
+  }
+  
+  .image-icon::before {
+    content: '[IMG]';
+    font-family: $font-mono;
+    background: $secondary-text;
+    color: #000;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 0.8em;
+  }
+  
+  .photo-icon::before {
+    content: '[PHOTO]';
+    font-family: $font-mono;
+    background: $secondary-text;
+    color: #000;
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-size: 0.8em;
+  }
+}
+
+// Специальный класс для ASCII fallback
+.ascii-cinema {
+  font-family: $font-mono;
+  
+  &::before {
+    content: '█▀▀▀▀▀█\A█ ▄▄▄ █\A█ ▀▀▀ █\A█▄▄▄▄▄█';
+    white-space: pre;
+    line-height: 1;
+    font-size: 0.6em;
+  }
+}

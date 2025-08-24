@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КИНОКЛУБ "ОПТИЧЕСКИЙ ЗУМ"</title>
+    <!-- Подключаем скомпилированные стили -->
+    <link rel="stylesheet" href="src/styles/main.css">
+    <!-- Подключаем библиотеку для генерации звука -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Site Header -->
+        <header class="site-header">
+            <h1 class="blinking-header">
+                КИНОКЛУБ "ОПТИЧЕСКИЙ ЗУМ"
+            </h1></header>
+        
+            <!-- Бегущая строка -->
+            <marquee class="running-text" behavior="scroll" direction="left" scrollamount="8">
+                !!! ВНИМАНИЕ !!! 28-го числа состоится внеплановое заседание по вопросу калибровки проектора. Явка строго обязательна. При себе иметь сменную обувь. !!!
+            </marquee>
+
+        <!-- Приветственное сообщение -->
+        <div class="welcome-message">
+            <p class="text-indent">
+                С глубочайшим уважением приветствуем всех адептов кинематографического искусства на официальном информационном портале нашего учреждения! Данный ресурс создан с целью систематизации и протоколирования мнений участников клуба касательно просмотренных кинопроизведений. Администрация выражает надежду на плодотворное и конструктивное взаимодействие в рамках установленного регламента. Просим соблюдать корректность в формулировках и придерживаться общепринятых норм сетевого этикета.
+            </p>
+        </div>
+
+        <!-- Фильтры и поиск -->
+        <section class="filters-section">
+            <h2>КАТАЛОГ КИНЕМАТОГРАФИЧЕСКИХ ЭКСПЕРТИЗ</h2>
+            
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Поиск по названию или автору...">
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="genre-filter">
+                        <option value="all">Все жанры</option>
+                        <option value="фантастика">Фантастика</option>
+                        <option value="драма">Драма</option>
+                        <option value="боевик">Боевик</option>
+                        <option value="комедия">Комедия</option>
+                        <option value="ужасы">Ужасы</option>
+                        <option value="триллер">Триллер</option>
+                    </select>
+                    
+                    <select id="sort-select">
+                        <option value="date-desc">Сначала новые</option>
+                        <option value="date-asc">Сначала старые</option>
+                        <option value="rating-desc">По рейтингу (убыв.)</option>
+                        <option value="rating-asc">По рейтингу (возр.)</option>
+                        <option value="title-asc">По названию (А-Я)</option>
+                        <option value="title-desc">По названию (Я-А)</option>
+                        <option value="year-desc">По году (убыв.)</option>
+                        <option value="year-asc">По году (возр.)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контейнер для рецензий -->
+        <section class="reviews-section">
+            <div class="reviews-container">
+                <!-- Карточки рецензий будут загружены здесь динамически -->
+                <div class="cards-loading">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <div class="loading-text">Загрузка кинематографических экспертиз...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Секция новостей -->
+        <section class="news-section">
+            <h2>НОВОСТИ И ОБЪЯВЛЕНИЯ</h2>
+            <div class="news-item birthday-special">
+                <p><span class="date">24.08.2025:</span> 
+                    <span class="birthday-text">🎂 ПОЗДРАВЛЯЕМ НАШУ ДОРОГУЮ КОЛЛЕГУ С ДНЕМ РОЖДЕНИЯ! 🎉</span><br>
+                    <span class="celebration-text">Сегодня, 24 августа, отмечает свой день рождения соучредитель нашего клуба — Мария. Именно она стояла у истоков данного проекта и по праву считается его ключевой фигурой. Коллектив желает имениннице крепкого здоровья, неиссякаемого энтузиазма и новых кинематографических свершений. <span class="sparkle">✨</span> Поздравляем нашего ведущего киноведа! <span class="sparkle">✨</span></span>
+                </p>
+            </div>
+            <div class="news-item">
+                <p><span class="date">24.08.2025:</span> Закуплена новая партия салфеток для протирки 3D-очков. Просьба расходовать экономно согласно утвержденному лимиту (1 шт. на 1 члена клуба в месяц).</p>
+            </div>
+            <div class="news-item">
+                <p><span class="date">22.08.2025:</span> Утерян пульт от DVD-плеера "Витязь". Нашедшему просьба сдать на вахту. Вознаграждение - устное поощрение от председателя.</p>
+            </div>
+        </section>
+
+        <!-- Гостевая книга -->
+        <section class="guestbook">
+            <h2>ГОСТЕВАЯ КНИГА</h2>
+            
+            <div class="guestbook-entry">
+                <p class="author">Валерий Петрович, 54 года:</p>
+                <p>Сайт хороший, информативный. Только шрифт мелковат, приходится очки надевать. А так все по делу.</p>
+                <div class="admin-reply">
+                    <p class="author">Ответ Администрации:</p>
+                    <p>Уважаемый Валерий Петрович, благодарим за конструктивную критику. Ваш запрос зафиксирован под номером №742 и передан на рассмотрение техническому специалисту. Ожидайте решения в установленном порядке.</p>
+                </div>
+            </div>
+
+            <div class="guestbook-entry">
+                <p class="author">Игорь:</p>
+                <p>А где скачать фильмы??? Дайте ссылку!!</p>
+            </div>
+
+            <div class="guestbook-entry">
+                <p class="author">Светлана Михайловна, преподаватель:</p>
+                <p>Очень познавательный ресурс! Моим студентам будет полезно для курсовых работ по киноведению. Единственное замечание - хотелось бы видеть больше классики советского кинематографа. С уважением.</p>
+                <div class="admin-reply">
+                    <p class="author">Ответ Администрации:</p>
+                    <p>Светлана Михайловна, ваше предложение принято к сведению. Советская кинематография действительно заслуживает отдельного внимания. Рассмотрим возможность создания тематического раздела в рамках плана развития на 2026 год.</p>
+                </div>
+            </div>
+
+            <div class="guestbook-entry">
+                <p class="author">xXx_KinoMan_2005_xXx:</p>
+                <p>ЗАЧЕТНЫЙ САЙТЕЦ!!! А МОЖЕТЕ СДЕЛАТЬ ОБЗОР НА ФИЛЬМ ПРО ЧЕЛОВЕКА ПАУКА??? ТОЛЬКО НЕ СТАРЫЙ А НОВЫЙ С ТОМ ХОЛЛАНДОМ!!!</p>
+            </div>
+
+            <div class="guestbook-entry">
+                <p class="author">Анна, 31 год:</p>
+                <p>Случайно наткнулась на ваш сайт через поисковик. Дизайн прям как в детстве, ностальгия! Буду читать ваши рецензии, очень интересно написано.</p>
+            </div>
+
+            <div class="guestbook-entry">
+                <p class="author">Геннадий Иванович, пенсионер:</p>
+                <p>Товарищи, а почему у вас нет рецензий на фильмы Леонида Гайдая? "Операция Ы", "Кавказская пленница" - это же золотой фонд! Молодежь должна знать классику.</p>
+                <div class="admin-reply">
+                    <p class="author">Ответ Администрации:</p>
+                    <p>Геннадий Иванович, ваше замечание справедливо. Творчество Л.И. Гайдая внесено в список приоритетных для рассмотрения на ближайшем заседании редколлегии.</p>
+                </div>
+            </div>
+
+            <div class="guestbook-entry">
+                <p class="author">Кирилл_228:</p>
+                <p>ребят а че тут вообще происходит??? сайт какой то древний... это типа музей что ли??</p>
+            </div>
+
+            <div class="guestbook-form">
+                <h3>Оставить запись:</h3>
+                <form>
+                    <input type="text" name="name" placeholder="Представьтесь, пожалуйста (Ф.И.О., возраст)">
+                    <textarea name="message" placeholder="Введите текст вашего сообщения..."></textarea><br>
+                    <button type="button" onclick="alert('Ваше сообщение отправлено на модерацию. Благодарим за участие!')">ОТПРАВИТЬ</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer>
+            <p>(c) 2003-2025, Клуб любителей кинематографа "ОПТИЧЕСКИЙ ЗУМ". Все права защищены регламентом.</p>
+        </footer>
+
+    </div>
+    
+    <!-- Подключаем JavaScript -->
+    <script src="src/scripts/image-fallbacks.js"></script>
+    <script src="src/scripts/reviews.js"></script>
+    <script src="src/scripts/main.js"></script>
+
+</body>
+</html>

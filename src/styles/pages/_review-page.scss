@@ -1,0 +1,250 @@
+// Review page specific styles
+.review-navigation {
+  margin: $spacing-lg 0;
+  clear: both; // Очищаем float элементы
+  
+  .back-button {
+    @include retro-button();
+    background-color: $accent-text;
+    color: #000;
+    font-size: 1rem;
+    display: inline-flex; // Используем inline-flex вместо flex
+    align-items: center;
+    gap: $spacing-xs;
+    text-decoration: none;
+    
+    &:hover {
+      background-color: lighten($accent-text, 10%);
+      transform: translateX(-3px);
+    }
+  }
+}
+
+.review-page-content {
+  margin: $spacing-xl 0;
+  
+  // Рецензия на отдельной странице занимает всю ширину
+  .review-article {
+    margin-bottom: $spacing-xxl;
+    
+    .article-header {
+      // Увеличенные размеры для страницы рецензии
+      @include tablet {
+        padding: $spacing-xl;
+      }
+      
+      .movie-poster {
+        @include tablet {
+          width: 220px;
+          height: 330px;
+        }
+        
+        @include desktop {
+          width: 280px;
+          height: 420px;
+        }
+      }
+      
+      .movie-info {
+        h2 {
+          @include tablet {
+            font-size: 2.2rem;
+          }
+          
+          @include desktop {
+            font-size: 2.5rem;
+          }
+        }
+      }
+    }
+    
+    .article-body {
+      @include desktop {
+        padding: $spacing-xl;
+      }
+      
+      .section {
+        h3 {
+          @include desktop {
+            font-size: 1.5rem;
+          }
+        }
+        
+        p {
+          @include desktop {
+            font-size: 1.1rem;
+            line-height: 1.8;
+          }
+        }
+        
+        .image-gallery {
+          @include desktop {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: $spacing-xl;
+          }
+          
+          .gallery-image {
+            img {
+              @include desktop {
+                height: 250px;
+              }
+            }
+          }
+        }
+      }
+      
+      .verdict {
+        @include desktop {
+          padding: $spacing-xl;
+        }
+        
+        .verdict-text {
+          @include desktop {
+            font-size: 1.3rem;
+          }
+        }
+        
+        .score {
+          @include desktop {
+            font-size: 2.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.review-nav-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: $spacing-xl 0;
+  padding: $spacing-lg 0;
+  border-top: 2px solid $border-primary;
+  border-bottom: 2px solid $border-primary;
+  clear: both; // Очищаем float элементы
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+  
+  .nav-review-btn {
+    @include retro-button();
+    background-color: $highlight-text;
+    color: #000;
+    font-size: 0.95rem;
+    
+    &:hover {
+      background-color: lighten($highlight-text, 15%);
+      transform: scale(1.05);
+    }
+    
+    &:first-child:hover {
+      transform: translateX(-3px) scale(1.05);
+    }
+    
+    &:last-child:hover {
+      transform: translateX(3px) scale(1.05);
+    }
+  }
+}
+
+.loading-review {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  
+  .loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-lg;
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 0, 0.3);
+      border-top: 4px solid $primary-text;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+      color: $secondary-text;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.error-message {
+  text-align: center;
+  padding: $spacing-xxl;
+  color: $secondary-text;
+  
+  .error-icon {
+    font-size: 4rem;
+    margin-bottom: $spacing-lg;
+  }
+  
+  h2 {
+    color: $warning-text;
+    margin-bottom: $spacing-md;
+    border: none;
+    padding: 0;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    margin-bottom: $spacing-xl;
+  }
+  
+  .back-button {
+    @include retro-button();
+    background-color: $accent-text;
+    color: #000;
+    font-size: 1rem;
+    
+    &:hover {
+      background-color: lighten($accent-text, 10%);
+    }
+  }
+}
+
+// Улучшения для больших экранов
+@media (min-width: $large-desktop) {
+  .container {
+    max-width: 1200px;
+  }
+  
+  .review-page-content {
+    .review-article {
+      .article-header {
+        .movie-poster {
+          width: 300px;
+          height: 450px;
+        }
+        
+        .movie-info {
+          h2 {
+            font-size: 3rem;
+          }
+        }
+      }
+      
+      .article-body {
+        .section {
+          .image-gallery {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            
+            .gallery-image img {
+              height: 300px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
